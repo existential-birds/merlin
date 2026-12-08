@@ -1,8 +1,14 @@
 # Merlin
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Native Rust + Metal text-only LLM inference engine for Apple Silicon. Loads Hugging Face BF16 and MLX quantized safetensors (`affine` 4/6/8-bit, `mixed-4-8`, `mxfp8`, `nvfp4`) directly — no Python runtime and no GGUF conversion.
 
 On Apple M4 Max (`c1` single-stream), Merlin reaches **`98–103 tok/s`** on 48-visit looped MoE (`Inkling-2-Mini-4bit`, **`2.12×–2.17×`** over pipelined `mlx-vlm`), **`161–167 tok/s`** in 4-bit and **`55.5 tok/s`** (`467 GB/s`) in BF16 on `Qwen/Qwen3.5-4B` (**`1.08×–1.14×`** over pipelined `mlx-vlm` with lower peak RAM), and **`71.6 tok/s`** (`-1.9 GiB` RAM) with load-time `--bf12`, while maintaining exact greedy parity against FP32 MLX.
+
+![Merlin vs. mlx-vlm decoding Inkling-2-Mini-4bit on Apple M4 Max (1x real-time)](docs/assets/inkling2_race.gif)
+
+*1× real-time sequential capture on Apple M4 Max (`existentialbirds/Inkling-2-Mini-mlx-vlm-4bit`, `T = 0`, 342 tokens, exact 342/342 greedy parity): Merlin (`--kv-f32 --chain 8`) finishes in `3.59s` (`95.3 tok/s` end-to-end) vs. pipelined `mlx-vlm` (`mx.async_eval`) in `7.89s` (`43.3 tok/s`).*
 
 ## Quick Start
 
