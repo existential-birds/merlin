@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >-
+  If you use Merlin in your research or benchmarks, please cite it using the
+  metadata from this file.
+type: software
+title: Merlin
+abstract: >-
+  Native Rust + Metal text-only LLM inference engine for Apple Silicon. Loads
+  Hugging Face BF16 and MLX quantized safetensors (affine 4/6/8-bit, mixed-4-8,
+  mxfp8, nvfp4) directly with no Python runtime and no GGUF conversion.
+authors:
+  - given-names: Kevin
+    family-names: Anderson
+    affiliation: Existential Birds
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: https://github.com/existential-birds/merlin
+keywords:
+  - apple-silicon
+  - metal
+  - rust
+  - llm-inference
+  - safetensors
+  - quantization
+  - gated-deltanet

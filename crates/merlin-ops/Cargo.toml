@@ -1,9 +1,13 @@
 [package]
 name = "merlin-ops"
+description = "Pure-CPU f64 mathematical reference ops and quantization codecs for Merlin"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
 
 [dependencies]
 half.workspace = true

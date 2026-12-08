@@ -1,9 +1,13 @@
 [package]
 name = "merlin-cli"
+description = "CLI for the Merlin Apple Silicon Metal LLM inference engine"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
 
 [[bin]]
 name = "merlin"

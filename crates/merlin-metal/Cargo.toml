@@ -1,9 +1,13 @@
 [package]
 name = "merlin-metal"
+description = "Apple Silicon Metal compute shaders and runtime bindings for Merlin"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
 
 [dependencies]
 dispatch2.workspace = true

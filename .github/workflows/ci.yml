@@ -1,0 +1,47 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Format, Clippy, Shader Build & CPU Tests
+    runs-on: macos-15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify Rust and Metal toolchain
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add rustfmt clippy
+          rustc --version
+          cargo --version
+          xcrun -sdk macosx metal --version
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Lint and compile all targets and Metal shaders
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # GitHub-hosted macOS runners run in virtualized VMs without a Metal GPU
+      # device; physical Apple Silicon GPU differential tests (`cargo test --workspace`)
+      # are verified locally on Apple Silicon hardware.
+      - name: Run CPU crate tests
+        run: |
+          cargo test -p merlin-ops -p merlin-weights -p merlin-cli
+          cargo test -p merlin-model --lib
+          cargo test -p merlin-server -- --skip real_metal_

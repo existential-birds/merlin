@@ -1,9 +1,13 @@
 [package]
 name = "merlin-weights"
+description = "Zero-copy Hugging Face and MLX safetensors weight loader for Merlin"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
 
 [dependencies]
 half.workspace = true
