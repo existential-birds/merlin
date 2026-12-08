@@ -1,0 +1,13 @@
+/target
+Cargo.lock
+.DS_Store
+.vscode/
+models/
+logs/
+*.metallib
+*.air
+*.safetensors
+*.gguf
+*.log
+*.jsonl
+.agents/skills/inference-optimisation/

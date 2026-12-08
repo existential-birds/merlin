@@ -1,0 +1,17 @@
+[package]
+name = "merlin-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+half.workspace = true
+merlin-metal = { path = "../merlin-metal" }
+merlin-ops = { path = "../merlin-ops" }
+merlin-weights = { path = "../merlin-weights" }
+safetensors.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
