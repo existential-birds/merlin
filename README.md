@@ -1,6 +1,6 @@
 # Merlin
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/1487986136.svg)](https://doi.org/10.5281/zenodo.24984240) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Native Rust + Metal text-only LLM inference engine for Apple Silicon. Loads Hugging Face BF16 and MLX quantized safetensors (`affine` 4/6/8-bit, `mixed-4-8`, `mxfp8`, `nvfp4`) directly — no Python runtime and no GGUF conversion.
 
