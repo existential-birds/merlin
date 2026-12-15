@@ -1,6 +1,12 @@
 # Merlin
 
-[![DOI](https://zenodo.org/badge/1487986136.svg)](https://doi.org/10.5281/zenodo.24984240) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/existential-birds/merlin/blob/main/Cargo.toml"><img alt="Merlin version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fexistential-birds%2Fmerlin%2Fmain%2FCargo.toml&amp;query=%24.workspace.package.version&amp;prefix=v&amp;label=Version&amp;color=FFD64D&amp;style=for-the-badge&amp;logo=github&amp;logoColor=FFD64D&amp;labelColor=16132B"></a>
+  <a href="https://github.com/existential-birds/merlin/actions/workflows/ci.yml"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/existential-birds/merlin/ci.yml?branch=main&amp;label=CI&amp;style=for-the-badge&amp;logo=githubactions&amp;logoColor=white&amp;labelColor=16132B"></a>
+  <br>
+  <a href="https://doi.org/10.5281/zenodo.24984240"><img alt="Cite Merlin on Zenodo" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24984240-FFB476?style=for-the-badge&amp;logo=zenodo&amp;logoColor=FFB476&amp;labelColor=16132B"></a>
+  <a href="https://github.com/existential-birds/merlin/blob/main/LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/License-Apache_2.0-E39DFD?style=for-the-badge&amp;logo=apache&amp;logoColor=E39DFD&amp;labelColor=16132B"></a>
+</p>
 
 Native Rust + Metal text-only LLM inference engine for Apple Silicon. Loads Hugging Face BF16 and MLX quantized safetensors (`affine` 4/6/8-bit, `mixed-4-8`, `mxfp8`, `nvfp4`) directly — no Python runtime and no GGUF conversion.
 
